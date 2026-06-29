@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+sqlalchemy
+pydantic
+pydantic-settings
+python-dotenv
+pytesseract
+reportlab
+mcp
+google-genai
+jinja2
+python-multipart
+python-dateutil

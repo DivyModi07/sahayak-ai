@@ -1,0 +1,55 @@
+{
+  "service_code": "passport",
+  "name": "Passport",
+  "validity_period_years": 10,
+  "eligibility_rules": [
+    {
+      "question_key": "age",
+      "question_text": "What is your age?",
+      "type": "integer",
+      "rules": [
+        {"condition": ">= 18", "next": "citizenship"},
+        {"condition": "< 18", "next": "minor_consent"}
+      ]
+    },
+    {
+      "question_key": "citizenship",
+      "question_text": "Are you an Indian citizen?",
+      "type": "boolean",
+      "rules": [
+        {"condition": "== true", "next": "existing_passport"},
+        {"condition": "== false", "verdict": "not_eligible", "reason": "Only Indian citizens can apply for an Indian passport."}
+      ]
+    },
+    {
+      "question_key": "existing_passport",
+      "question_text": "Do you hold an existing passport?",
+      "type": "boolean",
+      "rules": [
+        {"condition": "== true", "verdict": "eligible", "reason": "Eligible for renewal."},
+        {"condition": "== false", "verdict": "eligible", "reason": "Eligible for new passport."}
+      ]
+    },
+    {
+      "question_key": "minor_consent",
+      "question_text": "Do you have consent from both parents?",
+      "type": "boolean",
+      "rules": [
+        {"condition": "== true", "next": "citizenship"},
+        {"condition": "== false", "verdict": "not_eligible", "reason": "Minor needs parent consent."}
+      ]
+    }
+  ],
+  "required_documents": [
+    {
+      "doc_type": "aadhaar",
+      "name": "Aadhaar Card",
+      "fields_to_extract": ["aadhaar_number", "name", "dob"]
+    },
+    {
+      "doc_type": "pan",
+      "name": "PAN Card",
+      "fields_to_extract": ["pan_number", "name"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fees": {
+    "new_adult": "1500 INR for 36 pages, 2000 INR for 60 pages",
+    "tatkal_extra": "2000 INR"
+  },
+  "steps": [
+    "Register online and create an account on Passport Seva portal.",
+    "Fill out the online application form.",
+    "Pay the fees and schedule an appointment.",
+    "Visit the Passport Seva Kendra (PSK) with original documents.",
+    "Police Verification.",
+    "Passport Dispatch via India Post."
+  ],
+  "docs": [
+    "Aadhaar Card (for Address and DOB proof)",
+    "PAN Card (for Identity proof)",
+    "Voter ID (optional)",
+    "Electricity Bill (if Aadhaar address is old)"
+  ],
+  "timeline": {
+    "normal": "30-45 working days",
+    "tatkal": "3-7 working days"
+  }
+}
